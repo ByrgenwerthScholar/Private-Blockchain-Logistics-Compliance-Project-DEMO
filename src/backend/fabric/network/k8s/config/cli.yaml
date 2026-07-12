@@ -1,0 +1,170 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cli
+  namespace: fabric
+  labels:
+    app: cli
+spec:
+  containers:
+  - name: cli
+    image: hyperledger/fabric-tools:latest
+    imagePullPolicy: IfNotPresent
+    command: ["sleep", "infinity"]
+    env:
+      - name: FABRIC_CFG_PATH
+        value: "/etc/hyperledger/config"
+    volumeMounts:
+      - name: fabric-config
+        mountPath: /etc/hyperledger/config
+      - name: tls-files
+        mountPath: /etc/hyperledger/fabric/tls
+      - name: org1-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org1.example.com/msp
+      - name: org2-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org2.example.com/msp
+      - name: org3-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org3.example.com/msp
+      - name: org4-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org4.example.com/msp
+      - name: org5-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org5.example.com/msp
+      - name: org6-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org6.example.com/msp
+      - name: org7-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org7.example.com/msp
+      - name: org8-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org8.example.com/msp
+      - name: org9-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org9.example.com/msp
+      - name: org10-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org10.example.com/msp
+      - name: org11-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org11.example.com/msp
+      - name: org12-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org12.example.com/msp
+      - name: org13-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org13.example.com/msp
+      - name: org14-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org14.example.com/msp
+      - name: org15-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org15.example.com/msp
+      - name: org16-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org16.example.com/msp
+      - name: org17-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org17.example.com/msp
+      - name: org18-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org18.example.com/msp
+      - name: org19-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org19.example.com/msp
+      - name: org20-msp-dest
+        mountPath: /etc/hyperledger/organizations/peerOrganizations/org20.example.com/msp
+  restartPolicy: Never
+  volumes:
+  - name: fabric-config
+    configMap:
+      name: fabric-config
+  - name: tls-files
+    secret:
+      secretName: orderer-tls-secret
+  - name: org1-msp-tar
+    secret:
+      secretName: org1-msp-secret
+  - name: org1-msp-dest
+    emptyDir: {}
+  - name: org2-msp-tar
+    secret:
+      secretName: org2-msp-secret
+  - name: org2-msp-dest
+    emptyDir: {}
+  - name: org3-msp-tar
+    secret:
+      secretName: org3-msp-secret
+  - name: org3-msp-dest
+    emptyDir: {}
+  - name: org4-msp-tar
+    secret:
+      secretName: org4-msp-secret
+  - name: org4-msp-dest
+    emptyDir: {}
+  - name: org5-msp-tar
+    secret:
+      secretName: org5-msp-secret
+  - name: org5-msp-dest
+    emptyDir: {}
+  - name: org6-msp-tar
+    secret:
+      secretName: org6-msp-secret
+  - name: org6-msp-dest
+    emptyDir: {}
+  - name: org7-msp-tar
+    secret:
+      secretName: org7-msp-secret
+  - name: org7-msp-dest
+    emptyDir: {}
+  - name: org8-msp-tar
+    secret:
+      secretName: org8-msp-secret
+  - name: org8-msp-dest
+    emptyDir: {}
+  - name: org9-msp-tar
+    secret:
+      secretName: org9-msp-secret
+  - name: org9-msp-dest
+    emptyDir: {}
+  - name: org10-msp-tar
+    secret:
+      secretName: org10-msp-secret
+  - name: org10-msp-dest
+    emptyDir: {}
+  - name: org11-msp-tar
+    secret:
+      secretName: org11-msp-secret
+  - name: org11-msp-dest
+    emptyDir: {}
+  - name: org12-msp-tar
+    secret:
+      secretName: org12-msp-secret
+  - name: org12-msp-dest
+    emptyDir: {}
+  - name: org13-msp-tar
+    secret:
+      secretName: org13-msp-secret
+  - name: org13-msp-dest
+    emptyDir: {}
+  - name: org14-msp-tar
+    secret:
+      secretName: org14-msp-secret
+  - name: org14-msp-dest
+    emptyDir: {}
+  - name: org15-msp-tar
+    secret:
+      secretName: org15-msp-secret
+  - name: org15-msp-dest
+    emptyDir: {}
+  - name: org16-msp-tar
+    secret:
+      secretName: org16-msp-secret
+  - name: org16-msp-dest
+    emptyDir: {}
+  - name: org17-msp-tar
+    secret:
+      secretName: org17-msp-secret
+  - name: org17-msp-dest
+    emptyDir: {}
+  - name: org18-msp-tar
+    secret:
+      secretName: org18-msp-secret
+  - name: org18-msp-dest
+    emptyDir: {}
+  - name: org19-msp-tar
+    secret:
+      secretName: org19-msp-secret
+  - name: org19-msp-dest
+    emptyDir: {}
+  - name: org20-msp-tar
+    secret:
+      secretName: org20-msp-secret
+  - name: org20-msp-dest
+    emptyDir: {}
+  

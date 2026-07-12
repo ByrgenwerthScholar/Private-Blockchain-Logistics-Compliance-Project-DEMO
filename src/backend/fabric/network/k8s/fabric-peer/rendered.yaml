@@ -1,0 +1,135 @@
+---
+# Source: fabric-peer/templates/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: peer0-org1-fabric-peer
+  labels:
+    helm.sh/chart: fabric-peer-0.1.0
+    app.kubernetes.io/name: fabric-peer
+    app.kubernetes.io/instance: peer0-org1
+    app.kubernetes.io/version: "2.4"
+    app.kubernetes.io/managed-by: Helm
+automountServiceAccountToken:
+---
+# Source: fabric-peer/templates/peer-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: peer0-org1
+  namespace: fabric
+  labels:
+    app: peer0-org1
+spec:
+  selector:
+    app: peer0-org1
+  ports:
+    - protocol: TCP
+      port: 7051
+      targetPort: 7051
+  type: ClusterIP
+---
+# Source: fabric-peer/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: peer0-org1-fabric-peer
+  labels:
+    helm.sh/chart: fabric-peer-0.1.0
+    app.kubernetes.io/name: fabric-peer
+    app.kubernetes.io/instance: peer0-org1
+    app.kubernetes.io/version: "2.4"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  type: ClusterIP
+  ports:
+    - port: 7051
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    app.kubernetes.io/name: fabric-peer
+    app.kubernetes.io/instance: peer0-org1
+---
+# Source: fabric-peer/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: peer0-org1-fabric-peer
+  labels:
+    helm.sh/chart: fabric-peer-0.1.0
+    app.kubernetes.io/name: fabric-peer
+    app.kubernetes.io/instance: peer0-org1
+    app.kubernetes.io/version: "2.4"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: fabric-peer
+      app.kubernetes.io/instance: peer0-org1
+  template:
+    metadata:
+      labels:
+        helm.sh/chart: fabric-peer-0.1.0
+        app.kubernetes.io/name: fabric-peer
+        app.kubernetes.io/instance: peer0-org1
+        app.kubernetes.io/version: "2.4"
+        app.kubernetes.io/managed-by: Helm
+    spec:
+      serviceAccountName: peer0-org1-fabric-peer
+      containers:
+        - name: fabric-peer
+          image: "hyperledger/fabric-peer:latest"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 7051
+              protocol: TCP
+---
+# Source: fabric-peer/templates/peer-deployent.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: peer0-org1
+  namespace: fabric
+  labels:
+    app: peer0-org1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: peer0-org1
+  template:
+    metadata:
+      labels:
+        app: peer0-org1
+    spec:
+      containers:
+      - name: peer0-org1
+        image: "hyperledger/fabric-peer:latest"
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 7051
+        env:
+          # Override org-specific settings via env variables.
+          - name: CORE_PEER_LOCALMSPID
+            value: "Org1MSP"
+          - name: CORE_PEER_ID
+            value: "peer0.org1.example.com"
+          - name: CORE_PEER_ADDRESS
+            value: "peer0.org1.example.com:7051"
+          # Optionally override TLS paths if needed.
+          - name: CORE_PEER_TLS_CERT_FILE
+            value: "/etc/hyperledger/peercfg/tls/org1/server.crt"
+          - name: CORE_PEER_TLS_KEY_FILE
+            value: "/etc/hyperledger/peercfg/tls/org1/server.key"
+          - name: CORE_PEER_TLS_ROOTCERT_FILE
+            value: "/etc/hyperledger/peercfg/tls/org1/ca.crt"
+        volumeMounts:
+          - name: fabric-config
+            mountPath: /etc/hyperledger/peercfg
+      volumes:
+        - name: fabric-config
+          configMap:
+            name: fabric-config

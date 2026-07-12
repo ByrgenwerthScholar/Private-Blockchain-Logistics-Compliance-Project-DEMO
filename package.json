@@ -1,0 +1,31 @@
+{
+  "name": "brooklyn3.0",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "src/frontend",
+    "src/backend/express",
+    "src/electron"
+  ],
+  "scripts": {
+    "start": "cross-env NODE_ENV=development concurrently \"npm run watch:backend\" \"npm run watch:frontend\" \"npm run start:electron\"",
+    "watch:backend": "cd src/backend/express && npm run watch",
+    "watch:frontend": "cd src/frontend && npx webpack --config webpack.config.js --watch",
+    "start:electron": "cd src/electron && npm run start"
+  },
+  "devDependencies": {
+    "@pmmmwh/react-refresh-webpack-plugin": "^0.5.15",
+    "babel-loader": "^9.2.1",
+    "concurrently": "^7.0.0",
+    "cross-env": "^7.0.3",
+    "css-loader": "^7.1.2",
+    "file-loader": "^6.2.0",
+    "html-webpack-plugin": "^5.6.3",
+    "npm-run-all": "^4.1.5",
+    "style-loader": "^4.0.0",
+    "terser-webpack-plugin": "^5.3.10",
+    "webpack": "^5.96.1",
+    "webpack-dev-middleware": "^7.4.2",
+    "webpack-hot-middleware": "^2.25.3"
+  }
+}

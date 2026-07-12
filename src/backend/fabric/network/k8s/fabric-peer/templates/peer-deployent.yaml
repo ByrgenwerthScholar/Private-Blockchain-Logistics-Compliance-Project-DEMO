@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: peer0-{{ .Values.orgName }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: peer0-{{ .Values.orgName }}
+spec:
+  replicas: {{ .Values.replicaCount | default 1 }}
+  selector:
+    matchLabels:
+      app: peer0-{{ .Values.orgName }}
+  template:
+    metadata:
+      labels:
+        app: peer0-{{ .Values.orgName }}
+    spec:
+      hostAliases:
+        - ip: "{{ .Values.ordererIP }}"
+          hostnames: ["orderer.example.com"]
+      initContainers:
+        - name: extract-msp
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy | default "IfNotPresent" }}
+          command: ["sh","-c","tar -xzf /tmp/msp/msp.tar.gz -C /etc/hyperledger/peer/msp && ls /etc/hyperledger/peer/msp"]
+          volumeMounts:
+            - { name: peer-msp-tar, mountPath: /tmp/msp }
+            - { name: peer-msp,     mountPath: /etc/hyperledger/peer/msp }
+      containers:
+        - name: peer0-{{ .Values.orgName }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy | default "IfNotPresent" }}
+          ports:
+            - { containerPort: {{ .Values.peerPort }}, name: peer }
+          env:
+            - name: POD_IP
+              valueFrom: { fieldRef: { fieldPath: status.podIP } }
+            - { name: CORE_PEER_ID,             value: "peer0.{{ .Values.orgDomain }}" }
+            - { name: CORE_PEER_LOCALMSPID,      value: "{{ .Values.mspId }}" }
+            - { name: CORE_PEER_MSPCONFIGPATH,   value: "/etc/hyperledger/peer/msp" }
+            - { name: CORE_PEER_ADDRESS,         value: "peer0.{{ .Values.orgDomain }}:{{ .Values.peerPort }}" }
+            - { name: CORE_PEER_LISTENADDRESS,   value: "0.0.0.0:{{ .Values.peerPort }}" }
+            - { name: CORE_PEER_CHAINCODEADDRESS,       value: "$(POD_IP):7052" }
+            - { name: CORE_PEER_CHAINCODELISTENADDRESS, value: "0.0.0.0:7052" }
+            - { name: CORE_PEER_GOSSIP_BOOTSTRAP,        value: "peer0.{{ .Values.orgDomain }}:{{ .Values.peerPort }}" }
+            - { name: CORE_PEER_GOSSIP_EXTERNALENDPOINT, value: "peer0.{{ .Values.orgDomain }}:{{ .Values.peerPort }}" }
+            - { name: CORE_PEER_GOSSIP_USELEADERELECTION, value: "true" }
+            - { name: CORE_PEER_GOSSIP_ORGLEADER,         value: "false" }
+            - { name: CORE_PEER_TLS_ENABLED,       value: "true" }
+            - { name: CORE_PEER_TLS_CERT_FILE,     value: "/etc/hyperledger/peer/tls/server.crt" }
+            - { name: CORE_PEER_TLS_KEY_FILE,      value: "/etc/hyperledger/peer/tls/server.key" }
+            - { name: CORE_PEER_TLS_ROOTCERT_FILE, value: "/etc/hyperledger/peer/tls/ca.crt" }
+            - { name: CORE_PEER_FILESYSTEMPATH,    value: "/var/hyperledger/production" }
+            - { name: CORE_OPERATIONS_LISTENADDRESS, value: "0.0.0.0:9444" }
+            - { name: CORE_METRICS_PROVIDER,       value: "disabled" }
+            - { name: FABRIC_LOGGING_SPEC,         value: "INFO" }
+          volumeMounts:
+            - { name: peer-msp,   mountPath: /etc/hyperledger/peer/msp }
+            - { name: peer-tls,   mountPath: /etc/hyperledger/peer/tls }
+            - { name: production, mountPath: /var/hyperledger/production }
+      volumes:
+        - { name: peer-msp-tar, secret: { secretName: peer0-{{ .Values.orgName }}-msp } }
+        - { name: peer-msp,     emptyDir: {} }
+        - { name: peer-tls,     secret: { secretName: peer0-{{ .Values.orgName }}-tls } }
+        - { name: production,   emptyDir: {} }

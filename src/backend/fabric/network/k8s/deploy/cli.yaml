@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cli
+  namespace: fabric
+  labels: { app: cli }
+spec:
+  restartPolicy: Never
+  hostAliases:
+    - { ip: "10.96.0.100", hostnames: ["orderer.example.com"] }
+    - { ip: "10.96.0.101", hostnames: ["peer0.org1.example.com"] }
+    - { ip: "10.96.0.102", hostnames: ["peer0.org2.example.com"] }
+  initContainers:
+    - name: extract-admin-org1
+      image: hyperledger/fabric-tools:latest
+      imagePullPolicy: IfNotPresent
+      command: ["sh","-c","tar -xzf /tmp/a1/msp.tar.gz -C /crypto/org1-admin"]
+      volumeMounts:
+        - { name: admin-org1-tar, mountPath: /tmp/a1 }
+        - { name: org1-admin,     mountPath: /crypto/org1-admin }
+    - name: extract-admin-org2
+      image: hyperledger/fabric-tools:latest
+      imagePullPolicy: IfNotPresent
+      command: ["sh","-c","tar -xzf /tmp/a2/msp.tar.gz -C /crypto/org2-admin"]
+      volumeMounts:
+        - { name: admin-org2-tar, mountPath: /tmp/a2 }
+        - { name: org2-admin,     mountPath: /crypto/org2-admin }
+  containers:
+    - name: cli
+      image: hyperledger/fabric-tools:latest
+      imagePullPolicy: IfNotPresent
+      command: ["sleep","infinity"]
+      env:
+        - { name: FABRIC_CFG_PATH, value: "/etc/hyperledger/fabric" }
+      volumeMounts:
+        - { name: orderer-tls,     mountPath: /crypto/orderer-tls }
+        - { name: genesis,         mountPath: /crypto/genesis }
+        - { name: org1-admin,      mountPath: /crypto/org1-admin }
+        - { name: org2-admin,      mountPath: /crypto/org2-admin }
+        - { name: peer0-org1-tls,  mountPath: /crypto/peer0-org1-tls }
+        - { name: peer0-org2-tls,  mountPath: /crypto/peer0-org2-tls }
+  volumes:
+    - { name: orderer-tls,    secret: { secretName: orderer-tls } }
+    - { name: genesis,        secret: { secretName: channel-genesis } }
+    - { name: admin-org1-tar, secret: { secretName: admin-org1-msp } }
+    - { name: admin-org2-tar, secret: { secretName: admin-org2-msp } }
+    - { name: org1-admin,     emptyDir: {} }
+    - { name: org2-admin,     emptyDir: {} }
+    - { name: peer0-org1-tls, secret: { secretName: peer0-org1-tls } }
+    - { name: peer0-org2-tls, secret: { secretName: peer0-org2-tls } }

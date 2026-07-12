@@ -1,0 +1,10 @@
+orgName: org2
+orgDomain: org2.example.com
+mspId: Org2MSP
+peerPort: 9051
+clusterIP: 10.96.0.102
+ordererIP: 10.96.0.100
+image:
+  repository: hyperledger/fabric-peer
+  tag: latest
+  pullPolicy: IfNotPresent

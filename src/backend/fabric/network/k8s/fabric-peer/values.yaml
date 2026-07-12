@@ -1,0 +1,36 @@
+replicaCount: 1
+
+# Image settings for the Fabric peer container.
+image:
+  repository: hyperledger/fabric-peer
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+# Org-specific values (to be overridden for each org).
+orgName: org1           # Example default, override per org.
+mspId: Org1MSP          # This must match the org's MSP name.
+orgDomain: org1.example.com  # Domain for the organization.
+peerPort: 7051  
+        # Port on which the peer listens.
+service:
+  port: 7051
+  type: ClusterIP
+
+# TLS file paths (as mounted into the pod). These may be set via Secrets in production.
+tls:
+  certFile: /etc/hyperledger/peercfg/tls/org1/server.crt
+  keyFile: /etc/hyperledger/peercfg/tls/org1/server.key
+  rootCertFile: /etc/hyperledger/peercfg/tls/org1/ca.crt
+
+serviceAccount:
+  create: true
+  name: ""
+
+ingress:
+  enabled: false
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPUUtilizationPercentage: 80

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: peer0-{{ .Values.orgName }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: peer0-{{ .Values.orgName }}
+spec:
+  clusterIP: {{ .Values.clusterIP }}
+  selector:
+    app: peer0-{{ .Values.orgName }}
+  ports:
+    - protocol: TCP
+      port: {{ .Values.peerPort }}
+      targetPort: {{ .Values.peerPort }}
+  type: ClusterIP

@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orderer
+  namespace: fabric
+  labels:
+    app: orderer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orderer
+  template:
+    metadata:
+      labels:
+        app: orderer
+    spec:
+      # Init container to extract the tarball (for MSP)
+      initContainers:
+      - name: extract-msp
+        image: busybox
+        command: ["sh", "-c", "tar -xzf /tmp/msp-tar/orderer-msp.tar.gz -C /etc/hyperledger/orderer/msp"]
+        volumeMounts:
+          - name: msp-tar
+            mountPath: /tmp/msp-tar
+          - name: orderer-msp
+            mountPath: /etc/hyperledger/orderer/msp
+      containers:
+      - name: orderer
+        image: hyperledger/fabric-orderer:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+          - containerPort: 7050
+        env:
+          - name: ORDERER_GENERAL_LISTENADDRESS
+            value: "0.0.0.0"
+          - name: ORDERER_GENERAL_LISTENPORT
+            value: "7050"
+          - name: ORDERER_GENERAL_GENESISMETHOD
+            value: "file"
+          - name: ORDERER_GENERAL_GENESISFILE
+            value: "/etc/hyperledger/orderer/config/orderer.genesis.block"
+          - name: ORDERER_GENERAL_LOCALMSPID
+            value: "OrdererMSP"
+          - name: ORDERER_GENERAL_LOCALMSPDIR
+            value: "/etc/hyperledger/orderer/msp"
+          # **Enable TLS for the orderer:**
+          - name: ORDERER_GENERAL_TLS_ENABLED
+            value: "true"
+          # (If your orderer config references TLS files in /etc/hyperledger/fabric/tls)
+        volumeMounts:
+          - name: orderer-config
+            mountPath: /etc/hyperledger/orderer/config
+          - name: orderer-msp
+            mountPath: /etc/hyperledger/orderer/msp
+          # Mount the TLS secret to the location expected by your configuration
+          - name: orderer-tls
+            mountPath: /etc/hyperledger/fabric/tls
+      volumes:
+        - name: orderer-config
+          configMap:
+            name: orderer-config
+        - name: orderer-msp
+          emptyDir: {}  # Writable volume for MSP data
+        - name: msp-tar
+          secret:
+            secretName: orderer-msp-secret
+        # Add the TLS secret volume here
+        - name: orderer-tls
+          secret:
+            secretName: orderer-tls-secret

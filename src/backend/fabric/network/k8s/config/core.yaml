@@ -1,0 +1,31 @@
+peer:
+  
+  id: default-peer
+  address: default-peer:7051
+  localMspId: DefaultMSP
+
+  listenAddress: 0.0.0.0:7051
+  
+  gossip:
+    bootstrap: ""
+    useLeaderElection: false
+    orgLeader: true
+    endpoint: ""
+
+  tls:
+    enabled: true
+    cert:
+      file: /etc/hyperledger/peercfg/tls/server.crt
+    key:
+      file: /etc/hyperledger/peercfg/tls/server.key
+    rootcert:
+      file: /etc/hyperledger/peercfg/tls/ca.crt
+    clientRootCAs:
+      files:
+        - /etc/hyperledger/peercfg/tls/ca.crt
+
+
+logging:
+  level: info
+
+fileSystemPath: /var/hyperledger/production

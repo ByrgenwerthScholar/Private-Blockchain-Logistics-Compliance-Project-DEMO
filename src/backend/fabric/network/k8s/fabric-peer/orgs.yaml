@@ -1,0 +1,180 @@
+orgs:
+  - orgName: org1
+    mspId: Org1MSP
+    orgDomain: org1.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org1/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org1/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org1/ca.crt
+
+  - orgName: org2
+    mspId: Org2MSP
+    orgDomain: org2.example.com
+    peerPort: 9051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org2/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org2/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org2/ca.crt
+
+  - orgName: org3
+    mspId: Org3MSP
+    orgDomain: org3.example.com
+    peerPort: 11051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org3/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org3/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org3/ca.crt
+
+  - orgName: org4
+    mspId: Org4MSP
+    orgDomain: org4.example.com
+    peerPort: 13051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org4/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org4/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org4/ca.crt
+
+  - orgName: org5
+    mspId: Org5MSP
+    orgDomain: org5.example.com
+    peerPort: 15051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org5/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org5/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org5/ca.crt
+
+  - orgName: org6
+    mspId: Org6MSP
+    orgDomain: org6.example.com
+    peerPort: 17051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org6/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org6/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org6/ca.crt
+  
+  - orgName: org7
+    mspId: Org7MSP
+    orgDomain: org7.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org7/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org7/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org7/ca.crt
+
+  - orgName: org8
+    mspId: Org8MSP
+    orgDomain: org8.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org8/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org8/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org8/ca.crt
+
+  - orgName: org9
+    mspId: Org9MSP
+    orgDomain: org9.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org9/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org9/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org9/ca.crt
+
+  - orgName: org10
+    mspId: Org10MSP
+    orgDomain: org10.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org10/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org10/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org10/ca.crt
+
+  - orgName: org11
+    mspId: Org11MSP
+    orgDomain: org11.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org11/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org11/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org11/ca.crt
+
+  - orgName: org12
+    mspId: Org12MSP
+    orgDomain: org12.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org12/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org12/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org12/ca.crt
+
+  - orgName: org13
+    mspId: Org13MSP
+    orgDomain: org13.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org13/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org13/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org13/ca.crt
+
+  - orgName: org14
+    mspId: Org14MSP
+    orgDomain: org14.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org14/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org14/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org14/ca.crt
+
+  - orgName: org15
+    mspId: Org15MSP
+    orgDomain: org15.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org15/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org15/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org15/ca.crt
+
+  - orgName: org16
+    mspId: Org16MSP
+    orgDomain: org16.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org16/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org16/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org16/ca.crt
+
+  - orgName: org17
+    mspId: Org17MSP
+    orgDomain: org17.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org17/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org17/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org17/ca.crt
+
+  - orgName: org18
+    mspId: Org18MSP
+    orgDomain: org18.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org18/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org18/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org18/ca.crt
+
+  - orgName: org19
+    mspId: Org19MSP
+    orgDomain: org19.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org19/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org19/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org19/ca.crt
+
+  - orgName: org20
+    mspId: Org20MSP
+    orgDomain: org20.example.com
+    peerPort: 7051
+    tls:
+      certFile: /etc/hyperledger/peercfg/tls/org20/server.crt
+      keyFile: /etc/hyperledger/peercfg/tls/org20/server.key
+      rootCertFile: /etc/hyperledger/peercfg/tls/org20/ca.crt

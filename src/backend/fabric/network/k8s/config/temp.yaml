@@ -1,0 +1,648 @@
+apiVersion: v1
+data:
+  configtx.yaml: |
+    # Copyright IBM Corp. All Rights Reserved.
+    #
+    # SPDX-License-Identifier: Apache-2.0
+    #
+
+    ---
+    ################################################################################
+    #
+    #   Section: Organizations
+    #
+    #   - This section defines the different organizational identities which will
+    #   be referenced later in the configuration.
+    #
+    ################################################################################
+    Organizations:
+      - &OrdererOrg
+        # SampleOrg defines an MSP using the sampleconfig.  It should never be used
+        # in production but may be used as a template for other definitions
+        # DefaultOrg defines the organization which is used in the sampleconfig
+        # of the fabric.git development environment
+        Name: OrdererOrg
+        # ID to load the MSP definition as
+        ID: OrdererMSP
+        # MSPDir is the filesystem path which contains the MSP configuration
+        MSPDir: /etc/hyperledger/fabric/msp
+        # Policies defines the set of policies at this level of the config tree
+        # For organization policies, their canonical path is usually
+        #   /Channel/<Application|Orderer>/<OrgName>/<PolicyName>
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('OrdererMSP.member')"
+          Writers:
+            Type: Signature
+            Rule: "OR('OrdererMSP.member')"
+          Admins:
+            Type: Signature
+            Rule: "OR('OrdererMSP.admin')"
+        OrdererEndpoints:
+          - orderer.example.com:7050
+
+      - &Org1
+        Name: Org1MSP
+        ID: Org1MSP
+        MSPDir: ../organizations/peerOrganizations/org1.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org1MSP.admin', 'Org1MSP.peer', 'Org1MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org1MSP.admin', 'Org1MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org1MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org1MSP.peer')"
+
+      - &Org2
+        Name: Org2MSP
+        ID: Org2MSP
+        MSPDir: ../organizations/peerOrganizations/org2.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org2MSP.admin', 'Org2MSP.peer', 'Org2MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org2MSP.admin', 'Org2MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org2MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org2MSP.peer')"
+
+      - &Org3
+        Name: Org3MSP
+        ID: Org3MSP
+        MSPDir: ../organizations/peerOrganizations/org3.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org3MSP.admin', 'Org3MSP.peer', 'Org3MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org3MSP.admin', 'Org3MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org3MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org3MSP.peer')"
+
+      - &Org4
+        Name: Org4MSP
+        ID: Org4MSP
+        MSPDir: ../organizations/peerOrganizations/org4.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org4MSP.admin', 'Org4MSP.peer', 'Org4MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org4MSP.admin', 'Org4MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org4MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org4MSP.peer')"
+
+      - &Org5
+        Name: Org5MSP
+        ID: Org5MSP
+        MSPDir: ../organizations/peerOrganizations/org5.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org5MSP.admin', 'Org5MSP.peer', 'Org5MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org5MSP.admin', 'Org5MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org5MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org5MSP.peer')"
+
+      - &Org6
+        Name: Org6MSP
+        ID: Org6MSP
+        MSPDir: ../organizations/peerOrganizations/org6.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org6MSP.admin', 'Org6MSP.peer', 'Org6MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org6MSP.admin', 'Org6MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org6MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org6MSP.peer')"
+
+      - &Org7
+        Name: Org7MSP
+        ID: Org7MSP
+        MSPDir: ../organizations/peerOrganizations/org7.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org7MSP.admin', 'Org7MSP.peer', 'Org7MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org7MSP.admin', 'Org7MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org7MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org7MSP.peer')"
+
+      - &Org8
+        Name: Org8MSP
+        ID: Org8MSP
+        MSPDir: ../organizations/peerOrganizations/org8.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org8MSP.admin', 'Org8MSP.peer', 'Org8MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org8MSP.admin', 'Org8MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org8MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org8MSP.peer')"
+
+      - &Org9
+        Name: Org9MSP
+        ID: Org9MSP
+        MSPDir: ../organizations/peerOrganizations/org9.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org9MSP.admin', 'Org9MSP.peer', 'Org9MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org9MSP.admin', 'Org9MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org9MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org9MSP.peer')"
+
+      - &Org10
+        Name: Org10MSP
+        ID: Org10MSP
+        MSPDir: ../organizations/peerOrganizations/org10.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org10MSP.admin', 'Org10MSP.peer', 'Org10MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org10MSP.admin', 'Org10MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org10MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org10MSP.peer')"
+
+      - &Org11
+        Name: Org11MSP
+        ID: Org11MSP
+        MSPDir: ../organizations/peerOrganizations/org11.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org11MSP.admin', 'Org11MSP.peer', 'Org11MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org11MSP.admin', 'Org11MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org11MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org11MSP.peer')"
+
+      - &Org12
+        Name: Org12MSP
+        ID: Org12MSP
+        MSPDir: ../organizations/peerOrganizations/org12.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org12MSP.admin', 'Org12MSP.peer', 'Org12MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org12MSP.admin', 'Org12MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org12MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org12MSP.peer')"
+
+      - &Org13
+        Name: Org13MSP
+        ID: Org13MSP
+        MSPDir: ../organizations/peerOrganizations/org13.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org13MSP.admin', 'Org13MSP.peer', 'Org13MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org13MSP.admin', 'Org13MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org13MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org13MSP.peer')"
+
+      - &Org14
+        Name: Org14MSP
+        ID: Org14MSP
+        MSPDir: ../organizations/peerOrganizations/org14.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org14MSP.admin', 'Org14MSP.peer', 'Org14MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org14MSP.admin', 'Org14MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org14MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org14MSP.peer')"
+
+      - &Org15
+        Name: Org15MSP
+        ID: Org15MSP
+        MSPDir: ../organizations/peerOrganizations/org15.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org15MSP.admin', 'Org15MSP.peer', 'Org15MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org15MSP.admin', 'Org15MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org15MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org15MSP.peer')"
+
+      - &Org16
+        Name: Org16MSP
+        ID: Org16MSP
+        MSPDir: ../organizations/peerOrganizations/org16.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org16MSP.admin', 'Org16MSP.peer', 'Org16MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org16MSP.admin', 'Org16MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org16MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org16MSP.peer')"
+
+      - &Org17
+        Name: Org17MSP
+        ID: Org17MSP
+        MSPDir: ../organizations/peerOrganizations/org17.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org17MSP.admin', 'Org17MSP.peer', 'Org17MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org17MSP.admin', 'Org17MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org17MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org17MSP.peer')"
+
+      - &Org18
+        Name: Org18MSP
+        ID: Org18MSP
+        MSPDir: ../organizations/peerOrganizations/org18.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org18MSP.admin', 'Org18MSP.peer', 'Org18MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org18MSP.admin', 'Org18MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org18MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org18MSP.peer')"
+
+      - &Org19
+        Name: Org19MSP
+        ID: Org19MSP
+        MSPDir: ../organizations/peerOrganizations/org19.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org19MSP.admin', 'Org19MSP.peer', 'Org19MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org19MSP.admin', 'Org19MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org19MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org19MSP.peer')"
+
+      - &Org20
+        Name: Org20MSP
+        ID: Org20MSP
+        MSPDir: ../organizations/peerOrganizations/org20.example.com/msp
+        Policies:
+          Readers:
+            Type: Signature
+            Rule: "OR('Org20MSP.admin', 'Org20MSP.peer', 'Org20MSP.client')"
+          Writers:
+            Type: Signature
+            Rule: "OR('Org20MSP.admin', 'Org20MSP.client')"
+          Admins:
+            Type: Signature
+            Rule: "OR('Org20MSP.admin')"
+          Endorsement:
+            Type: Signature
+            Rule: "OR('Org20MSP.peer')"
+
+    ################################################################################
+    #
+    #   SECTION: Capabilities
+    #
+    #   - This section defines the capabilities of fabric network. This is a new
+    #   concept as of v1.1.0 and should not be utilized in mixed networks with
+    #   v1.0.x peers and orderers.  Capabilities define features which must be
+    #   present in a fabric binary for that binary to safely participate in the
+    #   fabric network.  For instance, if a new MSP type is added, newer binaries
+    #   might recognize and validate the signatures from this type, while older
+    #   binaries without this support would be unable to validate those
+    #   transactions.  This could lead to different versions of the fabric binaries
+    #   having different world states.  Instead, defining a capability for a channel
+    #   informs those binaries without this capability that they must cease
+    #   processing transactions until they have been upgraded.  For v1.0.x if any
+    #   capabilities are defined (including a map with all capabilities turned off)
+    #   then the v1.0.x peer will deliberately crash.
+    #
+    ################################################################################
+    Capabilities:
+      # Channel capabilities apply to both the orderers and the peers and must be
+      # supported by both.
+      # Set the value of the capability to true to require it.
+      Channel: &ChannelCapabilities
+        # V2_0 capability ensures that orderers and peers behave according
+        # to v2.0 channel capabilities. Orderers and peers from
+        # prior releases would behave in an incompatible way, and are therefore
+        # not able to participate in channels at v2.0 capability.
+        # Prior to enabling V2.0 channel capabilities, ensure that all
+        # orderers and peers on a channel are at v2.0.0 or later.
+        V2_0: true
+      # Orderer capabilities apply only to the orderers, and may be safely
+      # used with prior release peers.
+      # Set the value of the capability to true to require it.
+      Orderer: &OrdererCapabilities
+        # V2_0 orderer capability ensures that orderers behave according
+        # to v2.0 orderer capabilities. Orderers from
+        # prior releases would behave in an incompatible way, and are therefore
+        # not able to participate in channels at v2.0 orderer capability.
+        # Prior to enabling V2.0 orderer capabilities, ensure that all
+        # orderers on channel are at v2.0.0 or later.
+        V2_0: true
+      # Application capabilities apply only to the peer network, and may be safely
+      # used with prior release orderers.
+      # Set the value of the capability to true to require it.
+      Application: &ApplicationCapabilities
+        # V2.5 for Application enables the new non-backwards compatible
+        # features of fabric v2.5, namely the ability to purge private data.
+        # Prior to enabling V2.5 application capabilities, ensure that all
+        # peers on a channel are at v2.5.0 or later.
+        V2_5: true
+    ################################################################################
+    #
+    #   SECTION: Application
+    #
+    #   - This section defines the values to encode into a config transaction or
+    #   genesis block for application related parameters
+    #
+    ################################################################################
+    Application: &ApplicationDefaults
+      # Organizations is the list of orgs which are defined as participants on
+      # the application side of the network
+      Organizations:
+      # Policies defines the set of policies at this level of the config tree
+      # For Application policies, their canonical path is
+      #   /Channel/Application/<PolicyName>
+      Policies:
+        Readers:
+          Type: ImplicitMeta
+          Rule: "ANY Readers"
+        Writers:
+          Type: ImplicitMeta
+          Rule: "ANY Writers"
+        Admins:
+          Type: ImplicitMeta
+          Rule: "MAJORITY Admins"
+        LifecycleEndorsement:
+          Type: ImplicitMeta
+          Rule: "MAJORITY Endorsement"
+        Endorsement:
+          Type: ImplicitMeta
+          Rule: "MAJORITY Endorsement"
+      Capabilities:
+        <<: *ApplicationCapabilities
+    ################################################################################
+    #
+    #   SECTION: Orderer
+    #
+    #   - This section defines the values to encode into a config transaction or
+    #   genesis block for orderer related parameters
+    #
+    ################################################################################
+    Orderer: &OrdererDefaults
+      # Addresses used to be the list of orderer addresses that clients and peers
+      # could connect to.  However, this does not allow clients to associate orderer
+      # addresses and orderer organizations which can be useful for things such
+      # as TLS validation.  The preferred way to specify orderer addresses is now
+      # to include the OrdererEndpoints item in your org definition
+      Addresses:
+        - orderer.example.com:7050
+      # Batch Timeout: The amount of time to wait before creating a batch
+      BatchTimeout: 2s
+      # Batch Size: Controls the number of messages batched into a block
+      BatchSize:
+        # Max Message Count: The maximum number of messages to permit in a batch
+        MaxMessageCount: 10
+        # Absolute Max Bytes: The absolute maximum number of bytes allowed for
+        # the serialized messages in a batch.
+        AbsoluteMaxBytes: 99 MB
+        # Preferred Max Bytes: The preferred maximum number of bytes allowed for
+        # the serialized messages in a batch. A message larger than the preferred
+        # max bytes will result in a batch larger than preferred max bytes.
+        PreferredMaxBytes: 512 KB
+      # Organizations is the list of orgs which are defined as participants on
+      # the orderer side of the network
+      Organizations:
+      # Policies defines the set of policies at this level of the config tree
+      # For Orderer policies, their canonical path is
+      #   /Channel/Orderer/<PolicyName>
+      Policies:
+        Readers:
+          Type: ImplicitMeta
+          Rule: "ANY Readers"
+        Writers:
+          Type: ImplicitMeta
+          Rule: "ANY Writers"
+        Admins:
+          Type: ImplicitMeta
+          Rule: "MAJORITY Admins"
+        # BlockValidation specifies what signatures must be included in the block
+        # from the orderer for the peer to validate it.
+        BlockValidation:
+          Type: ImplicitMeta
+          Rule: "ANY Writers"
+    ################################################################################
+    #
+    #   CHANNEL
+    #
+    #   This section defines the values to encode into a config transaction or
+    #   genesis block for channel related parameters.
+    #
+    ################################################################################
+    Channel: &ChannelDefaults
+      # Policies defines the set of policies at this level of the config tree
+      # For Channel policies, their canonical path is
+      #   /Channel/<PolicyName>
+      Policies:
+        # Who may invoke the 'Deliver' API
+        Readers:
+          Type: ImplicitMeta
+          Rule: "ANY Readers"
+        # Who may invoke the 'Broadcast' API
+        Writers:
+          Type: ImplicitMeta
+          Rule: "ANY Writers"
+        # By default, who may modify elements at this config level
+        Admins:
+          Type: ImplicitMeta
+          Rule: "MAJORITY Admins"
+      # Capabilities describes the channel level capabilities, see the
+      # dedicated Capabilities section elsewhere in this file for a full
+      # description
+      Capabilities:
+        <<: *ChannelCapabilities
+    ################################################################################
+    #
+    #   Profile
+    #
+    #   - Different configuration profiles may be encoded here to be specified
+    #   as parameters to the configtxgen tool
+    #
+    ################################################################################
+    Profiles:
+      ChannelUsingRaft:
+        <<: *ChannelDefaults
+        Orderer:
+          <<: *OrdererDefaults
+          OrdererType: etcdraft
+          EtcdRaft:
+            Consenters:
+              - Host: orderer.example.com
+                Port: 7050
+                ClientTLSCert: /etc/hyperledger/fabric/tls/server.crt
+                ServerTLSCert: /etc/hyperledger/fabric/tls/server.crt
+          Organizations:
+            - *OrdererOrg
+          Capabilities: *OrdererCapabilities
+        Consortiums:
+          SampleConsortium:
+            Organizations:
+              - *Org1
+              - *Org2
+              - *Org3
+              - *Org4
+              - *Org5
+              - *Org6
+              - *Org7
+              - *Org8
+              - *Org9
+              - *Org10
+              - *Org11
+              - *Org12
+              - *Org13
+              - *Org14
+              - *Org15
+              - *Org16
+              - *Org17
+              - *Org18
+              - *Org19
+              - *Org20
+        Application:
+          <<: *ApplicationDefaults
+          Organizations:
+            - *Org1
+            - *Org2
+            - *Org3
+            - *Org4
+            - *Org5
+            - *Org6
+            - *Org7
+            - *Org8
+            - *Org9
+            - *Org10
+            - *Org11
+            - *Org12
+            - *Org13
+            - *Org14
+            - *Org15
+            - *Org16
+            - *Org17
+            - *Org18
+            - *Org19
+            - *Org20
+          Capabilities: *ApplicationCapabilities
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"configtx.yaml":"# Copyright IBM Corp. All Rights Reserved.\n#\n# SPDX-License-Identifier: Apache-2.0\n#\n\n---\n################################################################################\n#\n#   Section: Organizations\n#\n#   - This section defines the different organizational identities which will\n#   be referenced later in the configuration.\n#\n################################################################################\nOrganizations:\n  - \u0026OrdererOrg\n    # SampleOrg defines an MSP using the sampleconfig.  It should never be used\n    # in production but may be used as a template for other definitions\n    # DefaultOrg defines the organization which is used in the sampleconfig\n    # of the fabric.git development environment\n    Name: OrdererOrg\n    # ID to load the MSP definition as\n    ID: OrdererMSP\n    # MSPDir is the filesystem path which contains the MSP configuration\n    MSPDir: /etc/hyperledger/fabric/msp/orderer/msp\n    # Policies defines the set of policies at this level of the config tree\n    # For organization policies, their canonical path is usually\n    #   /Channel/\u003cApplication|Orderer\u003e/\u003cOrgName\u003e/\u003cPolicyName\u003e\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('OrdererMSP.member')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('OrdererMSP.member')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('OrdererMSP.admin')\"\n    OrdererEndpoints:\n      - orderer.example.com:7050\n\n  - \u0026Org1\n    Name: Org1MSP\n    ID: Org1MSP\n    MSPDir: ../organizations/peerOrganizations/org1.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org1MSP.admin', 'Org1MSP.peer', 'Org1MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org1MSP.admin', 'Org1MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org1MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org1MSP.peer')\"\n\n  - \u0026Org2\n    Name: Org2MSP\n    ID: Org2MSP\n    MSPDir: ../organizations/peerOrganizations/org2.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org2MSP.admin', 'Org2MSP.peer', 'Org2MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org2MSP.admin', 'Org2MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org2MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org2MSP.peer')\"\n\n  - \u0026Org3\n    Name: Org3MSP\n    ID: Org3MSP\n    MSPDir: ../organizations/peerOrganizations/org3.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org3MSP.admin', 'Org3MSP.peer', 'Org3MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org3MSP.admin', 'Org3MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org3MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org3MSP.peer')\"\n\n  - \u0026Org4\n    Name: Org4MSP\n    ID: Org4MSP\n    MSPDir: ../organizations/peerOrganizations/org4.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org4MSP.admin', 'Org4MSP.peer', 'Org4MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org4MSP.admin', 'Org4MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org4MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org4MSP.peer')\"\n\n  - \u0026Org5\n    Name: Org5MSP\n    ID: Org5MSP\n    MSPDir: ../organizations/peerOrganizations/org5.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org5MSP.admin', 'Org5MSP.peer', 'Org5MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org5MSP.admin', 'Org5MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org5MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org5MSP.peer')\"\n\n  - \u0026Org6\n    Name: Org6MSP\n    ID: Org6MSP\n    MSPDir: ../organizations/peerOrganizations/org6.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org6MSP.admin', 'Org6MSP.peer', 'Org6MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org6MSP.admin', 'Org6MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org6MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org6MSP.peer')\"\n\n  - \u0026Org7\n    Name: Org7MSP\n    ID: Org7MSP\n    MSPDir: ../organizations/peerOrganizations/org7.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org7MSP.admin', 'Org7MSP.peer', 'Org7MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org7MSP.admin', 'Org7MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org7MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org7MSP.peer')\"\n\n  - \u0026Org8\n    Name: Org8MSP\n    ID: Org8MSP\n    MSPDir: ../organizations/peerOrganizations/org8.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org8MSP.admin', 'Org8MSP.peer', 'Org8MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org8MSP.admin', 'Org8MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org8MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org8MSP.peer')\"\n\n  - \u0026Org9\n    Name: Org9MSP\n    ID: Org9MSP\n    MSPDir: ../organizations/peerOrganizations/org9.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org9MSP.admin', 'Org9MSP.peer', 'Org9MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org9MSP.admin', 'Org9MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org9MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org9MSP.peer')\"\n\n  - \u0026Org10\n    Name: Org10MSP\n    ID: Org10MSP\n    MSPDir: ../organizations/peerOrganizations/org10.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org10MSP.admin', 'Org10MSP.peer', 'Org10MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org10MSP.admin', 'Org10MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org10MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org10MSP.peer')\"\n\n  - \u0026Org11\n    Name: Org11MSP\n    ID: Org11MSP\n    MSPDir: ../organizations/peerOrganizations/org11.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org11MSP.admin', 'Org11MSP.peer', 'Org11MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org11MSP.admin', 'Org11MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org11MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org11MSP.peer')\"\n\n  - \u0026Org12\n    Name: Org12MSP\n    ID: Org12MSP\n    MSPDir: ../organizations/peerOrganizations/org12.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org12MSP.admin', 'Org12MSP.peer', 'Org12MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org12MSP.admin', 'Org12MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org12MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org12MSP.peer')\"\n\n  - \u0026Org13\n    Name: Org13MSP\n    ID: Org13MSP\n    MSPDir: ../organizations/peerOrganizations/org13.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org13MSP.admin', 'Org13MSP.peer', 'Org13MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org13MSP.admin', 'Org13MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org13MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org13MSP.peer')\"\n\n  - \u0026Org14\n    Name: Org14MSP\n    ID: Org14MSP\n    MSPDir: ../organizations/peerOrganizations/org14.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org14MSP.admin', 'Org14MSP.peer', 'Org14MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org14MSP.admin', 'Org14MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org14MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org14MSP.peer')\"\n\n  - \u0026Org15\n    Name: Org15MSP\n    ID: Org15MSP\n    MSPDir: ../organizations/peerOrganizations/org15.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org15MSP.admin', 'Org15MSP.peer', 'Org15MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org15MSP.admin', 'Org15MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org15MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org15MSP.peer')\"\n\n  - \u0026Org16\n    Name: Org16MSP\n    ID: Org16MSP\n    MSPDir: ../organizations/peerOrganizations/org16.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org16MSP.admin', 'Org16MSP.peer', 'Org16MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org16MSP.admin', 'Org16MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org16MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org16MSP.peer')\"\n\n  - \u0026Org17\n    Name: Org17MSP\n    ID: Org17MSP\n    MSPDir: ../organizations/peerOrganizations/org17.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org17MSP.admin', 'Org17MSP.peer', 'Org17MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org17MSP.admin', 'Org17MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org17MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org17MSP.peer')\"\n\n  - \u0026Org18\n    Name: Org18MSP\n    ID: Org18MSP\n    MSPDir: ../organizations/peerOrganizations/org18.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org18MSP.admin', 'Org18MSP.peer', 'Org18MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org18MSP.admin', 'Org18MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org18MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org18MSP.peer')\"\n\n  - \u0026Org19\n    Name: Org19MSP\n    ID: Org19MSP\n    MSPDir: ../organizations/peerOrganizations/org19.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org19MSP.admin', 'Org19MSP.peer', 'Org19MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org19MSP.admin', 'Org19MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org19MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org19MSP.peer')\"\n\n  - \u0026Org20\n    Name: Org20MSP\n    ID: Org20MSP\n    MSPDir: ../organizations/peerOrganizations/org20.example.com/msp\n    Policies:\n      Readers:\n        Type: Signature\n        Rule: \"OR('Org20MSP.admin', 'Org20MSP.peer', 'Org20MSP.client')\"\n      Writers:\n        Type: Signature\n        Rule: \"OR('Org20MSP.admin', 'Org20MSP.client')\"\n      Admins:\n        Type: Signature\n        Rule: \"OR('Org20MSP.admin')\"\n      Endorsement:\n        Type: Signature\n        Rule: \"OR('Org20MSP.peer')\"\n\n################################################################################\n#\n#   SECTION: Capabilities\n#\n#   - This section defines the capabilities of fabric network. This is a new\n#   concept as of v1.1.0 and should not be utilized in mixed networks with\n#   v1.0.x peers and orderers.  Capabilities define features which must be\n#   present in a fabric binary for that binary to safely participate in the\n#   fabric network.  For instance, if a new MSP type is added, newer binaries\n#   might recognize and validate the signatures from this type, while older\n#   binaries without this support would be unable to validate those\n#   transactions.  This could lead to different versions of the fabric binaries\n#   having different world states.  Instead, defining a capability for a channel\n#   informs those binaries without this capability that they must cease\n#   processing transactions until they have been upgraded.  For v1.0.x if any\n#   capabilities are defined (including a map with all capabilities turned off)\n#   then the v1.0.x peer will deliberately crash.\n#\n################################################################################\nCapabilities:\n  # Channel capabilities apply to both the orderers and the peers and must be\n  # supported by both.\n  # Set the value of the capability to true to require it.\n  Channel: \u0026ChannelCapabilities\n    # V2_0 capability ensures that orderers and peers behave according\n    # to v2.0 channel capabilities. Orderers and peers from\n    # prior releases would behave in an incompatible way, and are therefore\n    # not able to participate in channels at v2.0 capability.\n    # Prior to enabling V2.0 channel capabilities, ensure that all\n    # orderers and peers on a channel are at v2.0.0 or later.\n    V2_0: true\n  # Orderer capabilities apply only to the orderers, and may be safely\n  # used with prior release peers.\n  # Set the value of the capability to true to require it.\n  Orderer: \u0026OrdererCapabilities\n    # V2_0 orderer capability ensures that orderers behave according\n    # to v2.0 orderer capabilities. Orderers from\n    # prior releases would behave in an incompatible way, and are therefore\n    # not able to participate in channels at v2.0 orderer capability.\n    # Prior to enabling V2.0 orderer capabilities, ensure that all\n    # orderers on channel are at v2.0.0 or later.\n    V2_0: true\n  # Application capabilities apply only to the peer network, and may be safely\n  # used with prior release orderers.\n  # Set the value of the capability to true to require it.\n  Application: \u0026ApplicationCapabilities\n    # V2.5 for Application enables the new non-backwards compatible\n    # features of fabric v2.5, namely the ability to purge private data.\n    # Prior to enabling V2.5 application capabilities, ensure that all\n    # peers on a channel are at v2.5.0 or later.\n    V2_5: true\n################################################################################\n#\n#   SECTION: Application\n#\n#   - This section defines the values to encode into a config transaction or\n#   genesis block for application related parameters\n#\n################################################################################\nApplication: \u0026ApplicationDefaults\n  # Organizations is the list of orgs which are defined as participants on\n  # the application side of the network\n  Organizations:\n  # Policies defines the set of policies at this level of the config tree\n  # For Application policies, their canonical path is\n  #   /Channel/Application/\u003cPolicyName\u003e\n  Policies:\n    Readers:\n      Type: ImplicitMeta\n      Rule: \"ANY Readers\"\n    Writers:\n      Type: ImplicitMeta\n      Rule: \"ANY Writers\"\n    Admins:\n      Type: ImplicitMeta\n      Rule: \"MAJORITY Admins\"\n    LifecycleEndorsement:\n      Type: ImplicitMeta\n      Rule: \"MAJORITY Endorsement\"\n    Endorsement:\n      Type: ImplicitMeta\n      Rule: \"MAJORITY Endorsement\"\n  Capabilities:\n    \u003c\u003c: *ApplicationCapabilities\n################################################################################\n#\n#   SECTION: Orderer\n#\n#   - This section defines the values to encode into a config transaction or\n#   genesis block for orderer related parameters\n#\n################################################################################\nOrderer: \u0026OrdererDefaults\n  # Addresses used to be the list of orderer addresses that clients and peers\n  # could connect to.  However, this does not allow clients to associate orderer\n  # addresses and orderer organizations which can be useful for things such\n  # as TLS validation.  The preferred way to specify orderer addresses is now\n  # to include the OrdererEndpoints item in your org definition\n  Addresses:\n    - orderer.example.com:7050\n  # Batch Timeout: The amount of time to wait before creating a batch\n  BatchTimeout: 2s\n  # Batch Size: Controls the number of messages batched into a block\n  BatchSize:\n    # Max Message Count: The maximum number of messages to permit in a batch\n    MaxMessageCount: 10\n    # Absolute Max Bytes: The absolute maximum number of bytes allowed for\n    # the serialized messages in a batch.\n    AbsoluteMaxBytes: 99 MB\n    # Preferred Max Bytes: The preferred maximum number of bytes allowed for\n    # the serialized messages in a batch. A message larger than the preferred\n    # max bytes will result in a batch larger than preferred max bytes.\n    PreferredMaxBytes: 512 KB\n  # Organizations is the list of orgs which are defined as participants on\n  # the orderer side of the network\n  Organizations:\n  # Policies defines the set of policies at this level of the config tree\n  # For Orderer policies, their canonical path is\n  #   /Channel/Orderer/\u003cPolicyName\u003e\n  Policies:\n    Readers:\n      Type: ImplicitMeta\n      Rule: \"ANY Readers\"\n    Writers:\n      Type: ImplicitMeta\n      Rule: \"ANY Writers\"\n    Admins:\n      Type: ImplicitMeta\n      Rule: \"MAJORITY Admins\"\n    # BlockValidation specifies what signatures must be included in the block\n    # from the orderer for the peer to validate it.\n    BlockValidation:\n      Type: ImplicitMeta\n      Rule: \"ANY Writers\"\n################################################################################\n#\n#   CHANNEL\n#\n#   This section defines the values to encode into a config transaction or\n#   genesis block for channel related parameters.\n#\n################################################################################\nChannel: \u0026ChannelDefaults\n  # Policies defines the set of policies at this level of the config tree\n  # For Channel policies, their canonical path is\n  #   /Channel/\u003cPolicyName\u003e\n  Policies:\n    # Who may invoke the 'Deliver' API\n    Readers:\n      Type: ImplicitMeta\n      Rule: \"ANY Readers\"\n    # Who may invoke the 'Broadcast' API\n    Writers:\n      Type: ImplicitMeta\n      Rule: \"ANY Writers\"\n    # By default, who may modify elements at this config level\n    Admins:\n      Type: ImplicitMeta\n      Rule: \"MAJORITY Admins\"\n  # Capabilities describes the channel level capabilities, see the\n  # dedicated Capabilities section elsewhere in this file for a full\n  # description\n  Capabilities:\n    \u003c\u003c: *ChannelCapabilities\n################################################################################\n#\n#   Profile\n#\n#   - Different configuration profiles may be encoded here to be specified\n#   as parameters to the configtxgen tool\n#\n################################################################################\nProfiles:\n  ChannelUsingRaft:\n    \u003c\u003c: *ChannelDefaults\n    Orderer:\n      \u003c\u003c: *OrdererDefaults\n      OrdererType: etcdraft\n      EtcdRaft:\n        Consenters:\n          - Host: orderer.example.com\n            Port: 7050\n            ClientTLSCert: /etc/hyperledger/fabric/tls/server.crt\n            ServerTLSCert: /etc/hyperledger/fabric/tls/server.crt\n      Organizations:\n        - *OrdererOrg\n      Capabilities: *OrdererCapabilities\n    Consortiums:\n      SampleConsortium:\n        Organizations:\n          - *Org1\n          - *Org2\n          - *Org3\n          - *Org4\n          - *Org5\n          - *Org6\n          - *Org7\n          - *Org8\n          - *Org9\n          - *Org10\n          - *Org11\n          - *Org12\n          - *Org13\n          - *Org14\n          - *Org15\n          - *Org16\n          - *Org17\n          - *Org18\n          - *Org19\n          - *Org20\n    Application:\n      \u003c\u003c: *ApplicationDefaults\n      Organizations:\n        - *Org1\n        - *Org2\n        - *Org3\n        - *Org4\n        - *Org5\n        - *Org6\n        - *Org7\n        - *Org8\n        - *Org9\n        - *Org10\n        - *Org11\n        - *Org12\n        - *Org13\n        - *Org14\n        - *Org15\n        - *Org16\n        - *Org17\n        - *Org18\n        - *Org19\n        - *Org20\n      Capabilities: *ApplicationCapabilities\n"},"kind":"ConfigMap","metadata":{"annotations":{},"creationTimestamp":"2025-02-27T02:04:03Z","name":"fabric-config","namespace":"fabric","resourceVersion":"146556","uid":"c5b2cf27-d2d6-4fb9-bae7-13aec3ae7f19"}}
+  creationTimestamp: "2025-02-27T02:04:03Z"
+  name: fabric-config
+  namespace: fabric
+  resourceVersion: "237915"
+  uid: c5b2cf27-d2d6-4fb9-bae7-13aec3ae7f19

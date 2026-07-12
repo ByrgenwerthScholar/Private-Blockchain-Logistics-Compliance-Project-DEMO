@@ -1,0 +1,63 @@
+# ─── Dependencies ───────────────────────────────────────────────
+node_modules/
+
+# ─── Logs ───────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ─── Build output (compiled at any level) ───────────────────────
+dist/
+build/
+out/
+*.tsbuildinfo
+# webpack hot-update fragments
+*.hot-update.*
+
+# ─── Environment / secrets ──────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ─── Fabric binaries (large; installed via install-fabric) ──────
+src/backend/fabric/bin/
+
+# ─── Fabric crypto material — NEVER COMMIT (contains private keys)
+# generated MSP/TLS identities for every org + orderer
+**/organizations/peerOrganizations/
+**/organizations/ordererOrganizations/
+**/organizations-old/peerOrganizations/
+**/organizations-old/ordererOrganizations/
+# private keys / keystores anywhere
+**/keystore/
+**/msp/keystore/
+priv_sk
+*_sk
+*.key
+# k8s secret staging (tarballed MSPs + TLS + genesis)
+src/backend/fabric/network/k8s/deploy/artifacts/
+*.tar.gz
+
+# ─── Fabric generated network artifacts ─────────────────────────
+**/channel-artifacts/
+**/system-genesis-block/
+*.block
+*.pb
+coverage.out
+# test-network scratch config dumps
+**/config_block.json
+**/*modified_config*.json
+**/*_config_update*.json
+
+# ─── OS / editor ────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# compiled chaincode binaries
+src/backend/chaincode-go/asset-chaincode/asset_chaincode
+src/backend/chaincode-go/crypto-chaincode/crypto_chaincode
+*.db

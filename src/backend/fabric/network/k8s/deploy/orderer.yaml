@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orderer
+  namespace: fabric
+  labels: { app: orderer }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: orderer }
+  template:
+    metadata:
+      labels: { app: orderer }
+    spec:
+      hostAliases:
+        - ip: "127.0.0.1"
+          hostnames: ["orderer.example.com"]
+      initContainers:
+        - name: extract-msp
+          image: hyperledger/fabric-tools:latest
+          imagePullPolicy: IfNotPresent
+          command: ["sh","-c","tar -xzf /tmp/msp/msp.tar.gz -C /var/hyperledger/orderer/msp && ls /var/hyperledger/orderer/msp"]
+          volumeMounts:
+            - { name: msp-tar, mountPath: /tmp/msp }
+            - { name: orderer-msp, mountPath: /var/hyperledger/orderer/msp }
+      containers:
+        - name: orderer
+          image: hyperledger/fabric-orderer:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { containerPort: 7050, name: general }
+            - { containerPort: 7053, name: admin }
+          env:
+            - { name: ORDERER_GENERAL_LISTENADDRESS,  value: "0.0.0.0" }
+            - { name: ORDERER_GENERAL_LISTENPORT,     value: "7050" }
+            - { name: ORDERER_GENERAL_BOOTSTRAPMETHOD, value: "none" }
+            - { name: ORDERER_CHANNELPARTICIPATION_ENABLED, value: "true" }
+            - { name: ORDERER_GENERAL_LOCALMSPID,     value: "OrdererMSP" }
+            - { name: ORDERER_GENERAL_LOCALMSPDIR,    value: "/var/hyperledger/orderer/msp" }
+            - { name: ORDERER_GENERAL_TLS_ENABLED,     value: "true" }
+            - { name: ORDERER_GENERAL_TLS_PRIVATEKEY,  value: "/var/hyperledger/orderer/tls/server.key" }
+            - { name: ORDERER_GENERAL_TLS_CERTIFICATE, value: "/var/hyperledger/orderer/tls/server.crt" }
+            - { name: ORDERER_GENERAL_TLS_ROOTCAS,     value: "[/var/hyperledger/orderer/tls/ca.crt]" }
+            - { name: ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE, value: "/var/hyperledger/orderer/tls/server.crt" }
+            - { name: ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY,  value: "/var/hyperledger/orderer/tls/server.key" }
+            - { name: ORDERER_GENERAL_CLUSTER_ROOTCAS,           value: "[/var/hyperledger/orderer/tls/ca.crt]" }
+            - { name: ORDERER_ADMIN_LISTENADDRESS,          value: "0.0.0.0:7053" }
+            - { name: ORDERER_ADMIN_TLS_ENABLED,            value: "true" }
+            - { name: ORDERER_ADMIN_TLS_CERTIFICATE,        value: "/var/hyperledger/orderer/tls/server.crt" }
+            - { name: ORDERER_ADMIN_TLS_PRIVATEKEY,         value: "/var/hyperledger/orderer/tls/server.key" }
+            - { name: ORDERER_ADMIN_TLS_ROOTCAS,            value: "[/var/hyperledger/orderer/tls/ca.crt]" }
+            - { name: ORDERER_ADMIN_TLS_CLIENTROOTCAS,      value: "[/var/hyperledger/orderer/tls/ca.crt]" }
+            - { name: FABRIC_LOGGING_SPEC,                  value: "INFO" }
+          volumeMounts:
+            - { name: orderer-msp,   mountPath: /var/hyperledger/orderer/msp }
+            - { name: orderer-tls,   mountPath: /var/hyperledger/orderer/tls }
+            - { name: production,    mountPath: /var/hyperledger/production }
+      volumes:
+        - { name: msp-tar,     secret: { secretName: orderer-msp } }
+        - { name: orderer-msp, emptyDir: {} }
+        - { name: orderer-tls, secret: { secretName: orderer-tls } }
+        - { name: production,  emptyDir: {} }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orderer
+  namespace: fabric
+  labels: { app: orderer }
+spec:
+  clusterIP: 10.96.0.100
+  selector: { app: orderer }
+  ports:
+    - { name: general, port: 7050, targetPort: 7050 }
+    - { name: admin,   port: 7053, targetPort: 7053 }
